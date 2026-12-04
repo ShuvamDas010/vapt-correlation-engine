@@ -11,6 +11,7 @@ impl IntoResponse for AppError {
         let (status, message) = match &self {
             AppError::Validation(msg) => (StatusCode::BAD_REQUEST, msg.clone()),
             AppError::NotFound(what) => (StatusCode::NOT_FOUND, format!("{} not found", what)),
+            AppError::Unauthorized(msg) => (StatusCode::UNAUTHORIZED, msg.clone()),
             other => {
                 tracing::error!("internal error: {}", other);
                 (

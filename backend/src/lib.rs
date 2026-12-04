@@ -1,5 +1,6 @@
 pub mod api_error;
 pub mod assets_api;
+pub mod auth;
 pub mod config;
 pub mod database;
 pub mod error;

@@ -17,6 +17,7 @@ fn test_app() -> Router {
         host: "127.0.0.1".to_string(),
         port: 0,
         database_url: "postgres://user:pass@localhost:5432/test".to_string(),
+        jwt_secret: "test-secret-for-automated-tests-only-0000".to_string(),
     };
 
     let pool = PgPoolOptions::new()

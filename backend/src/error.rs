@@ -15,6 +15,12 @@ pub enum AppError {
     #[error("not found: {0}")]
     NotFound(String),
 
+    #[error("unauthorized: {0}")]
+    Unauthorized(String),
+
+    #[error("internal error: {0}")]
+    Internal(String),
+
     #[error("database error: {0}")]
     Database(#[from] sqlx::Error),
 
