@@ -1,5 +1,9 @@
+pub mod api_error;
+pub mod assets_api;
 pub mod config;
+pub mod database;
 pub mod error;
 pub mod logging;
+pub mod models;
 pub mod routes;
 pub mod state;

@@ -70,3 +70,16 @@ async fn unknown_route_returns_404() {
 
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
 }
+#[tokio::test]
+async fn creating_asset_with_invalid_ip_returns_400() {
+    let request = Request::builder()
+        .method("POST")
+        .uri("/api/v1/assets")
+        .header("content-type", "application/json")
+        .body(Body::from(r#"{"name":"Server","ip_address":"not-an-ip"}"#))
+        .unwrap();
+
+    let response = test_app().oneshot(request).await.unwrap();
+
+    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+}

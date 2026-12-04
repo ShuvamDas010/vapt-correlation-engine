@@ -9,6 +9,12 @@ pub enum AppError {
     #[error("invalid value for {name}: {value}")]
     InvalidEnv { name: String, value: String },
 
+    #[error("validation error: {0}")]
+    Validation(String),
+
+    #[error("not found: {0}")]
+    NotFound(String),
+
     #[error("database error: {0}")]
     Database(#[from] sqlx::Error),
 

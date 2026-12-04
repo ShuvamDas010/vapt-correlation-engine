@@ -1,3 +1,4 @@
+use crate::assets_api;
 use crate::state::AppState;
 use axum::{extract::State, routing::get, Json, Router};
 use serde::Serialize;
@@ -30,5 +31,6 @@ pub fn build_router(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health))
         .route("/api/v1/info", get(info))
+        .nest("/api/v1/assets", assets_api::router())
         .with_state(state)
 }
