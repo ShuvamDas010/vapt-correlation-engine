@@ -1,0 +1,34 @@
+use crate::state::AppState;
+use axum::{extract::State, routing::get, Json, Router};
+use serde::Serialize;
+
+#[derive(Serialize)]
+pub struct HealthResponse {
+    pub status: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct InfoResponse {
+    pub name: String,
+    pub version: &'static str,
+}
+
+/// Sirf ye batata hai ki server zinda hai. Database ko haath nahi lagata.
+async fn health() -> Json<HealthResponse> {
+    Json(HealthResponse { status: "ok" })
+}
+
+/// Application ka naam aur version batata hai.
+async fn info(State(state): State<AppState>) -> Json<InfoResponse> {
+    Json(InfoResponse {
+        name: state.config.app_name.clone(),
+        version: env!("CARGO_PKG_VERSION"),
+    })
+}
+
+pub fn build_router(state: AppState) -> Router {
+    Router::new()
+        .route("/health", get(health))
+        .route("/api/v1/info", get(info))
+        .with_state(state)
+}

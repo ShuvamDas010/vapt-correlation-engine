@@ -1,0 +1,72 @@
+use axum::{
+    body::Body,
+    http::{Request, StatusCode},
+    Router,
+};
+use backend::{config::Config, routes::build_router, state::AppState};
+use http_body_util::BodyExt;
+use serde_json::Value;
+use sqlx::postgres::PgPoolOptions;
+use tower::ServiceExt;
+
+/// Asli router banata hai, par server chalaye bina.
+/// connect_lazy ki wajah se yahan Postgres ki zaroorat nahi padti.
+fn test_app() -> Router {
+    let config = Config {
+        app_name: "test-app".to_string(),
+        host: "127.0.0.1".to_string(),
+        port: 0,
+        database_url: "postgres://user:pass@localhost:5432/test".to_string(),
+    };
+
+    let pool = PgPoolOptions::new()
+        .connect_lazy(&config.database_url)
+        .expect("lazy pool should be created without a live database");
+
+    build_router(AppState::new(config, pool))
+}
+
+/// Ek GET request bhejta hai aur (status code, JSON jawab) wapas deta hai.
+async fn get_json(path: &str) -> (StatusCode, Value) {
+    let request = Request::builder()
+        .uri(path)
+        .body(Body::empty())
+        .unwrap();
+
+    let response = test_app().oneshot(request).await.unwrap();
+    let status = response.status();
+
+    let bytes = response.into_body().collect().await.unwrap().to_bytes();
+    let json: Value = serde_json::from_slice(&bytes).unwrap();
+
+    (status, json)
+}
+
+#[tokio::test]
+async fn health_returns_ok() {
+    let (status, json) = get_json("/health").await;
+
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(json["status"], "ok");
+}
+
+#[tokio::test]
+async fn info_returns_app_name_and_version() {
+    let (status, json) = get_json("/api/v1/info").await;
+
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(json["name"], "test-app");
+    assert_eq!(json["version"], env!("CARGO_PKG_VERSION"));
+}
+
+#[tokio::test]
+async fn unknown_route_returns_404() {
+    let request = Request::builder()
+        .uri("/does-not-exist")
+        .body(Body::empty())
+        .unwrap();
+
+    let response = test_app().oneshot(request).await.unwrap();
+
+    assert_eq!(response.status(), StatusCode::NOT_FOUND);
+}
