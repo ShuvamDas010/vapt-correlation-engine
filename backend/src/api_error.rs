@@ -12,6 +12,7 @@ impl IntoResponse for AppError {
             AppError::Validation(msg) => (StatusCode::BAD_REQUEST, msg.clone()),
             AppError::NotFound(what) => (StatusCode::NOT_FOUND, format!("{} not found", what)),
             AppError::Unauthorized(msg) => (StatusCode::UNAUTHORIZED, msg.clone()),
+            AppError::Forbidden(msg) => (StatusCode::FORBIDDEN, msg.clone()),
             other => {
                 tracing::error!("internal error: {}", other);
                 (
