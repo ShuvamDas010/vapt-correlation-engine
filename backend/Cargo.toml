@@ -9,6 +9,7 @@ axum = "0.8.9"
 chrono = { version = "0.4.45", features = ["serde"] }
 dotenvy = "0.15.7"
 jsonwebtoken = { version = "12.0.0", features = ["rust_crypto"] }
+roxmltree = "0.21.2"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 sqlx = { version = "0.9.1", features = ["runtime-tokio", "postgres", "uuid", "chrono"] }
