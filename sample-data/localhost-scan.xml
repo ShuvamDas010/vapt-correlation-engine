@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Sat Dec 05 19:34:17 2026 as: &quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -sT -sV -T3 -&#45;top-ports 100 -oX sample-data\\localhost-scan.xml 127.0.0.1 -->
+<nmaprun scanner="nmap" args="&quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -sT -sV -T3 -&#45;top-ports 100 -oX sample-data\\localhost-scan.xml 127.0.0.1" start="1796479457" startstr="Sat Dec 05 19:34:17 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="connect" protocol="tcp" numservices="100" services="7,9,13,21-23,25-26,37,53,79-81,88,106,110-111,113,119,135,139,143-144,179,199,389,427,443-445,465,513-515,543-544,548,554,587,631,646,873,990,993,995,1025-1029,1110,1433,1720,1723,1755,1900,2000-2001,2049,2121,2717,3000,3128,3306,3389,3986,4899,5000,5009,5051,5060,5101,5190,5357,5432,5631,5666,5800,5900,6000-6001,6646,7070,8000,8008-8009,8080-8081,8443,8888,9100,9999-10000,32768,49152-49157"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796479458" endtime="1796479480"><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="96">
+<extrareasons reason="no-responses" count="96"/>
+</extraports>
+<port protocol="tcp" portid="135"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="microsoft-ds" method="table" conf="3"/></port>
+<port protocol="tcp" portid="5432"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="tcpwrapped" method="probed" conf="8"/></port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http-proxy" servicefp="SF-Port8080-TCP:V=7.80%I=7%D=12/5%Time=6B1419F2%P=i686-pc-windows-windows%r(GetRequest,52,&quot;HTTP/1\.0\x20404\x20Not\x20Found\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:34\x20GMT\r\n\r\n&quot;)%r(HTTPOptions,52,&quot;HTTP/1\.0\x20404\x20Not\x20Found\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:34\x20GMT\r\n\r\n&quot;)%r(RTSPRequest,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:34\x20GMT\r\n\r\n&quot;)%r(FourOhFourRequest,52,&quot;HTTP/1\.0\x20404\x20Not\x20Found\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:34\x20GMT\r\n\r\n&quot;)%r(Socks5,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:34\x20GMT\r\n\r\n&quot;)%r(Socks4,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:34\x20GMT\r\n\r\n&quot;)%r(RPCCheck,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;)%r(DNSVersionBindReqTCP,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;)%r(DNSStatusRequestTCP,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;)%r(Help,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;)%r(SSLSessionReq,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;)%r(TerminalServerCookie,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;)%r(TLSSessionReq,67,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nconnection:\x20close\r\ncontent-length:\x200\r\ndate:\x20Sat,\x2005\x20Dec\x202026\x2014:04:39\x20GMT\r\n\r\n&quot;);" method="probed" conf="10"/></port>
+</ports>
+<times srtt="2685" rttvar="2212" to="100000"/>
+</host>
+<runstats><finished time="1796479480" timestr="Sat Dec 05 19:34:40 2026" elapsed="23.45" summary="Nmap done at Sat Dec 05 19:34:40 2026; 1 IP address (1 host up) scanned in 23.45 seconds" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
