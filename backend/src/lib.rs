@@ -9,4 +9,5 @@ pub mod logging;
 pub mod models;
 pub mod routes;
 pub mod scanner;
+pub mod scans_api;
 pub mod state;

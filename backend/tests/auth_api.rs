@@ -21,6 +21,8 @@ fn app(pool: PgPool) -> Router {
         port: 0,
         database_url: "unused".to_string(),
         jwt_secret: "test-secret-for-automated-tests-only-0000".to_string(),
+        nmap_path: "unused".to_string(),
+        scan_timeout_secs: 30,
     };
     build_router(AppState::new(config, pool))
 }

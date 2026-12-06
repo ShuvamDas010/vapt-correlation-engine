@@ -1,4 +1,4 @@
-use backend::{config::Config, logging, routes, state::AppState};
+use backend::{config::Config, database::scans, logging, routes, state::AppState};
 use sqlx::postgres::PgPoolOptions;
 
 #[tokio::main]
@@ -15,6 +15,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Jo migrations abhi tak nahi chali, wo chalao.
     sqlx::migrate!("./migrations").run(&pool).await?;
     tracing::info!("database migrations are up to date");
+
+    // Pichli baar server band hone par jo scans adhure reh gaye, unhe failed karo.
+    let stale = scans::fail_stale(&pool).await?;
+    if stale > 0 {
+        tracing::warn!("{} unfinished scan(s) from the last run were marked failed", stale);
+    }
 
     let address = format!("{}:{}", config.host, config.port);
     let state = AppState::new(config, pool);

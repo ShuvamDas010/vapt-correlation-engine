@@ -20,6 +20,9 @@ pub struct HostReport {
     pub address: String,
     /// Nmap ke hisaab se "up" ya "down".
     pub state: String,
+    /// Nmap ne ye halat kaise jaani. "user-set" ka matlab hai ki -Pn ki wajah se
+    /// Nmap ne host ko bina jaanche zinda maan liya.
+    pub state_reason: Option<String>,
     /// Wo ports jo list nahi kiye gaye, jaise "96 filtered".
     pub extra_ports: Vec<ExtraPorts>,
     pub ports: Vec<PortReport>,
@@ -118,6 +121,8 @@ fn parse_host(node: Node<'_, '_>) -> Option<HostReport> {
         .and_then(|status| attr(status, "state"))
         .unwrap_or_else(|| "unknown".to_string());
 
+    let state_reason = child(node, "status").and_then(|status| attr(status, "reason"));
+
     let (extra_ports, ports) = match child(node, "ports") {
         Some(ports_node) => (parse_extra_ports(ports_node), parse_ports(ports_node)),
         None => (Vec::new(), Vec::new()),
@@ -126,6 +131,7 @@ fn parse_host(node: Node<'_, '_>) -> Option<HostReport> {
     Some(HostReport {
         address,
         state,
+        state_reason,
         extra_ports,
         ports,
     })
@@ -212,6 +218,7 @@ mod tests {
         let host = &report.hosts[0];
         assert_eq!(host.address, "192.168.56.101");
         assert_eq!(host.state, "up");
+        assert_eq!(host.state_reason.as_deref(), Some("syn-ack"));
 
         let ssh = find_port(host, 22);
         assert_eq!(ssh.protocol, "tcp");

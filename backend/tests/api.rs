@@ -21,6 +21,8 @@ fn test_app() -> Router {
         port: 0,
         database_url: "postgres://user:pass@localhost:5432/test".to_string(),
         jwt_secret: TEST_SECRET.to_string(),
+        nmap_path: "unused".to_string(),
+        scan_timeout_secs: 30,
     };
 
     let pool = PgPoolOptions::new()

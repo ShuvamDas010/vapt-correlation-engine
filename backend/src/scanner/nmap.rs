@@ -28,7 +28,7 @@ impl NmapRunner {
 
     /// Nmap ke arguments. Ye fixed aur safe hain: seedha connect scan (-sT),
     /// service version (-sV), normal speed (-T3), DNS lookup nahi (-n),
-    /// sirf top 100 ports, aur XML output stdout par (-oX -).
+    /// host-discovery band (-Pn), sirf top 100 ports, aur XML output stdout par.
     /// Koi scripts, OS detection, ya aggressive mode nahi.
     pub fn build_args(target: IpAddr) -> Vec<String> {
         vec![
@@ -36,6 +36,7 @@ impl NmapRunner {
             "-sV".to_string(),
             "-T3".to_string(),
             "-n".to_string(),
+            "-Pn".to_string(),
             "--top-ports".to_string(),
             "100".to_string(),
             "-oX".to_string(),
@@ -123,7 +124,7 @@ mod tests {
     fn build_args_uses_only_safe_options() {
         let args = NmapRunner::build_args(localhost());
 
-        for wanted in ["-sT", "-sV", "-oX"] {
+        for wanted in ["-sT", "-sV", "-oX", "-Pn"] {
             assert!(args.iter().any(|a| a == wanted), "missing {}", wanted);
         }
 
@@ -212,7 +213,6 @@ mod tests {
     }
 
     /// Asli Nmap chalata hai. Aam `cargo test` mein skip hota hai.
-    /// Haath se chalane ke liye neeche Step 4 dekho.
     #[tokio::test]
     #[ignore]
     async fn real_nmap_scan_of_localhost() {
