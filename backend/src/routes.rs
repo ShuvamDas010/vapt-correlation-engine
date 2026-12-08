@@ -1,5 +1,6 @@
 use crate::assets_api;
 use crate::auth_api;
+use crate::findings_api;
 use crate::scans_api;
 use crate::state::AppState;
 use axum::{extract::State, routing::get, Json, Router};
@@ -35,6 +36,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/v1/info", get(info))
         .nest("/api/v1/assets", assets_api::router())
         .nest("/api/v1/auth", auth_api::router())
+        .nest("/api/v1/findings", findings_api::router())
         .nest("/api/v1/scans", scans_api::router())
         .with_state(state)
 }

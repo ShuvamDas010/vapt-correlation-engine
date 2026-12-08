@@ -1,13 +1,15 @@
+use crate::analysis::service::analyze_scan;
 use crate::auth::extractor::AuthUser;
 use crate::database::scans;
 use crate::error::AppError;
+use crate::models::finding::Finding;
 use crate::models::scan::{Scan, ScanPort};
 use crate::scanner::parser::parse_nmap_xml;
 use crate::state::AppState;
 use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
-    routing::get,
+    routing::{get, post},
     Json, Router,
 };
 use serde::{Deserialize, Serialize};
@@ -36,6 +38,7 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .route("/", get(list_scans).post(start_scan))
         .route("/{id}", get(get_scan))
+        .route("/{id}/analyze", post(analyze))
 }
 
 /// Scan banata hai aur background mein chalata hai. Turant 202 deta hai.
@@ -76,7 +79,18 @@ async fn get_scan(
     Ok(Json(ScanDetail { scan, ports }))
 }
 
-/// Background mein: jagah milne ka intezaar, Nmap chalana, nateeja save karna.
+/// Khatam hue scan par haath se analysis. Wahi finding dobara nahi banti.
+async fn analyze(
+    _user: AuthUser,
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+) -> Result<Json<Vec<Finding>>, AppError> {
+    let saved = analyze_scan(&state.db, id).await?;
+    Ok(Json(saved))
+}
+
+/// Background mein: jagah milne ka intezaar, Nmap chalana, nateeja save karna,
+/// aur phir findings banana.
 async fn run_scan(state: AppState, scan_id: Uuid, target: IpAddr) {
     let _slot = match state.scan_slots.acquire().await {
         Ok(slot) => slot,
@@ -97,12 +111,18 @@ async fn run_scan(state: AppState, scan_id: Uuid, target: IpAddr) {
     };
 
     match outcome {
-        Ok(report) => {
-            if let Err(err) = scans::complete(&state.db, scan_id, &report).await {
+        Ok(report) => match scans::complete(&state.db, scan_id, &report).await {
+            Ok(_) => {
+                // Analysis fail ho to bhi scan `completed` hi rehta hai.
+                if let Err(err) = analyze_scan(&state.db, scan_id).await {
+                    tracing::error!("could not analyze scan {}: {}", scan_id, err);
+                }
+            }
+            Err(err) => {
                 tracing::error!("could not save results of scan {}: {}", scan_id, err);
                 record_failure(&state, scan_id, "could not save scan results").await;
             }
-        }
+        },
         Err(err) => {
             record_failure(&state, scan_id, &public_message(&err)).await;
         }
