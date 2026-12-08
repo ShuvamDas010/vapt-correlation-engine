@@ -1,3 +1,4 @@
+pub mod analysis;
 pub mod api_error;
 pub mod assets_api;
 pub mod auth;
