@@ -9,6 +9,7 @@ pub mod error;
 pub mod findings_api;
 pub mod logging;
 pub mod models;
+pub mod risk_api;
 pub mod routes;
 pub mod scanner;
 pub mod scans_api;
