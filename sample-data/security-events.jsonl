@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-08T02:20:00+05:30","event_type":"network_connection","severity":"info","source_ip":"203.0.113.50","destination_ip":"192.168.0.238","host":"kali","description":"Connection to port 8000"}
+{"timestamp":"2026-12-08T02:20:05+05:30","event_type":"web_request","severity":"medium","source_ip":"203.0.113.50","destination_ip":"192.168.0.238","host":"kali","description":"GET /admin returned 404"}
+{"timestamp":"2026-12-08T02:21:00+05:30","event_type":"account_change","severity":"high","username":"kali","host":"kali","description":"Password changed for kali"}
+this line is not valid json and should be counted as malformed

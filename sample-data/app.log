@@ -1,0 +1,7 @@
+2026-12-08 02:10:00 INFO Server started on port 8000
+2026-12-08 02:11:10 WARN Login failed for user admin from 203.0.113.50
+2026-12-08 02:11:14 WARN Login failed for user admin from 203.0.113.50
+2026-12-08 02:11:20 ERROR Login failed for user=admin src_ip=203.0.113.50
+2026-12-08 02:12:00 INFO User 'admin' logged in from 203.0.113.50
+2026-12-08 02:13:00 ERROR Database connection lost
+2026-12-08 02:14:00 DEBUG cache refreshed
