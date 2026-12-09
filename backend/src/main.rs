@@ -1,4 +1,9 @@
-use backend::{config::Config, database::scans, logging, routes, state::AppState};
+use backend::{
+    config::Config,
+    database::{rules, scans},
+    logging, routes,
+    state::AppState,
+};
 use sqlx::postgres::PgPoolOptions;
 
 #[tokio::main]
@@ -20,6 +25,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let stale = scans::fail_stale(&pool).await?;
     if stale > 0 {
         tracing::warn!("{} unfinished scan(s) from the last run were marked failed", stale);
+    }
+
+    // Default correlation rules daalo (jo pehle se hain unhe nahi badalta).
+    let new_rules = rules::ensure_defaults(&pool).await?;
+    if new_rules > 0 {
+        tracing::info!("{} default correlation rule(s) added", new_rules);
     }
 
     let address = format!("{}:{}", config.host, config.port);
