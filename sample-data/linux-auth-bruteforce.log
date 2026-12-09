@@ -1,0 +1,14 @@
+Dec  8 02:14:03 kali sshd[2201]: Invalid user admin from 203.0.113.50 port 51112
+Dec  8 02:14:03 kali sshd[2201]: Failed password for invalid user admin from 203.0.113.50 port 51112 ssh2
+Dec  8 02:14:06 kali sshd[2203]: Failed password for root from 203.0.113.50 port 51120 ssh2
+Dec  8 02:14:09 kali sshd[2203]: Failed password for root from 203.0.113.50 port 51120 ssh2
+Dec  8 02:14:12 kali sshd[2205]: Failed password for root from 203.0.113.50 port 51128 ssh2
+Dec  8 02:14:15 kali sshd[2205]: Failed password for root from 203.0.113.50 port 51128 ssh2
+Dec  8 02:14:18 kali sshd[2207]: Failed password for root from 203.0.113.50 port 51136 ssh2
+Dec  8 02:14:19 kali sshd[2207]: error: maximum authentication attempts exceeded for root from 203.0.113.50 port 51136 ssh2 [preauth]
+Dec  8 02:14:25 kali sshd[2210]: Accepted password for kali from 203.0.113.50 port 51200 ssh2
+Dec  8 02:14:25 kali sshd[2210]: pam_unix(sshd:session): session opened for user kali(uid=1000) by (uid=0)
+Dec  8 02:15:40 kali sudo:     kali : TTY=pts/1 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/id
+Dec  8 02:20:11 kali sshd[2210]: pam_unix(sshd:session): session closed for user kali
+Dec  8 02:30:01 kali CRON[2300]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  8 02:31:55 kali sshd[2315]: Received disconnect from 192.168.0.111 port 55555:11: disconnected by user
