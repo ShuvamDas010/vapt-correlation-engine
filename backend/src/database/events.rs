@@ -111,3 +111,27 @@ pub async fn list(pool: &PgPool, filter: &EventFilter) -> AppResult<Vec<Event>> 
 
     Ok(events)
 }
+
+/// Correlation engine ke liye: `since` ke baad ke, diye gaye kism ke events, purane pehle.
+pub async fn for_correlation(
+    pool: &PgPool,
+    since: DateTime<Utc>,
+    kinds: &[&str],
+    limit: i64,
+) -> AppResult<Vec<Event>> {
+    let kinds: Vec<String> = kinds.iter().map(|kind| kind.to_string()).collect();
+
+    let events = sqlx::query_as::<_, Event>(
+        "SELECT * FROM events \
+         WHERE event_time >= $1 AND event_type = ANY($2) \
+         ORDER BY event_time ASC, id ASC \
+         LIMIT $3",
+    )
+    .bind(since)
+    .bind(&kinds)
+    .bind(limit.clamp(1, 100_000))
+    .fetch_all(pool)
+    .await?;
+
+    Ok(events)
+}

@@ -5,6 +5,7 @@ pub mod auth;
 pub mod auth_api;
 pub mod collector;
 pub mod config;
+pub mod correlation;
 pub mod database;
 pub mod error;
 pub mod events_api;
