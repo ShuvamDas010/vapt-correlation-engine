@@ -7,6 +7,7 @@ pub mod collector;
 pub mod config;
 pub mod database;
 pub mod error;
+pub mod events_api;
 pub mod findings_api;
 pub mod logging;
 pub mod models;
