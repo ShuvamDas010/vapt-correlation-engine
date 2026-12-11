@@ -3,6 +3,7 @@ use crate::auth_api;
 use crate::correlation_api;
 use crate::events_api;
 use crate::findings_api;
+use crate::reports_api;
 use crate::risk_api;
 use crate::scans_api;
 use crate::state::AppState;
@@ -44,6 +45,7 @@ pub fn build_router(state: AppState) -> Router {
         .nest("/api/v1/events", events_api::router())
         .nest("/api/v1/findings", findings_api::router())
         .nest("/api/v1/incidents", correlation_api::incidents_router())
+        .nest("/api/v1/reports", reports_api::router())
         .nest("/api/v1/risk", risk_api::router())
         .nest("/api/v1/rules", correlation_api::rules_router())
         .nest("/api/v1/scans", scans_api::router())

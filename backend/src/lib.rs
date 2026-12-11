@@ -13,6 +13,8 @@ pub mod events_api;
 pub mod findings_api;
 pub mod logging;
 pub mod models;
+pub mod reports;
+pub mod reports_api;
 pub mod risk_api;
 pub mod routes;
 pub mod scanner;

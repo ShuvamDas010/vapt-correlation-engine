@@ -207,3 +207,18 @@ pub async fn fail_stale(pool: &PgPool) -> AppResult<u64> {
 
     Ok(result.rows_affected())
 }
+
+/// Asset ka sabse haal ka khatam hua scan, agar koi ho.
+pub async fn latest_completed(pool: &PgPool, asset_id: Uuid) -> AppResult<Option<Scan>> {
+    let scan = sqlx::query_as::<_, Scan>(
+        "SELECT * FROM scans \
+         WHERE asset_id = $1 AND status = 'completed' \
+         ORDER BY finished_at DESC NULLS LAST, created_at DESC \
+         LIMIT 1",
+    )
+    .bind(asset_id)
+    .fetch_optional(pool)
+    .await?;
+
+    Ok(scan)
+}
